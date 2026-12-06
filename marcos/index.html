@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Marcos's Christmas List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one column of gift tags, each hung by its punched hole, under a short header. */
+:root {
+  --paper: #F1F5F1;
+  --tag: #FFFFFF;
+  --ink: #15302A;
+  --muted: #546A62;
+  --gold: #9A7417;
+  --ring: #C9A548;
+  --berry: #A3263A;
+  --line: #D6E0DA;
+  --shadow: rgba(21, 48, 42, 0.14);
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Instrument Sans", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0E1D19; --tag: #162A25; --ink: #E7EFEA; --muted: #9BB0A7;
+    --gold: #DDB861; --ring: #B8943C; --berry: #E2707F; --line: #284039;
+    --shadow: rgba(0, 0, 0, 0.45);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0E1D19; --tag: #162A25; --ink: #E7EFEA; --muted: #9BB0A7;
+  --gold: #DDB861; --ring: #B8943C; --berry: #E2707F; --line: #284039;
+  --shadow: rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.wrap {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 3rem 4rem;
+  display: grid;
+  gap: 2.25rem;
+}
+
+header { display: grid; gap: 0.5rem; }
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--berry);
+}
+h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 7vw, 3.1rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-wrap: balance;
+}
+.lede { margin: 0.25rem 0 0; color: var(--muted); max-width: 34rem; }
+
+.tags { display: grid; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+.tag-shadow { filter: drop-shadow(0 1px 1px var(--shadow)) drop-shadow(0 6px 14px var(--shadow)); }
+.tag {
+  position: relative;
+  background: var(--tag);
+  clip-path: polygon(26px 0, 100% 0, 100% 100%, 26px 100%, 0 calc(100% - 26px), 0 26px);
+  padding: 1.4rem 1.4rem 1.4rem 3.4rem;
+  display: grid;
+  gap: 0.85rem;
+}
+.tag::before {
+  content: "";
+  position: absolute;
+  left: 1.05rem;
+  top: 50%;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-top: -0.4rem;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.store {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.tag h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  margin: 0.15rem 0 0;
+  text-wrap: balance;
+}
+.tag p { margin: 0; max-width: 34rem; }
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--line);
+}
+.facts div { display: grid; gap: 0.1rem; min-width: 0; }
+.facts dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.facts dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; }
+.note { font-size: 0.9rem; color: var(--muted); }
+.was { color: var(--muted); font-weight: 400; text-decoration: line-through; margin-left: 0.35rem; }
+.shop {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.shop:hover { background: var(--berry); }
+.shop:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+
+.how{margin:0;padding:.8rem 1rem;border-left:3px solid var(--berry);background:var(--tag);border-radius:0 10px 10px 0;font-size:.98rem}
+.how b{font-weight:600}
+.buy{min-height:44px;padding:.5rem 1.1rem;border-radius:999px;border:2px solid var(--berry);background:transparent;color:var(--berry);font:600 .95rem/1 var(--body);cursor:pointer;transition:background-color .15s ease,color .15s ease}
+.buy:hover{background:var(--berry);color:var(--paper)}
+.buy:focus-visible,.undo:focus-visible,.sheet button:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.buy[disabled],.undo[disabled]{opacity:.55;cursor:progress}
+.taken-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.taken-row:has(> [hidden]:first-child):has(> [hidden]:last-child){display:none}
+.undo{min-height:44px;padding:.45rem .95rem;border-radius:999px;border:1px solid var(--line);background:var(--tag);color:var(--muted);font:600 .9rem/1 var(--body);cursor:pointer}
+.undo:hover{color:var(--ink);border-color:var(--muted)}
+.sheet{position:fixed;inset:0;z-index:20;display:grid;place-items:end center;padding:16px;background:rgba(20,10,14,.5)}
+.sheet[hidden]{display:none}
+.sheet-box{width:100%;max-width:30rem;background:var(--tag);color:var(--ink);border-radius:18px;padding:1.3rem;display:grid;gap:1rem;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.sheet-box p{margin:0;font-family:var(--display);font-weight:700;font-size:1.25rem;line-height:1.25;text-wrap:balance}
+.sheet-btns{display:flex;flex-wrap:wrap;gap:.6rem}
+.sheet-btns button{min-height:48px;padding:.6rem 1.2rem;border-radius:999px;font:600 1rem/1 var(--body);cursor:pointer}
+.yes{background:var(--berry);border:2px solid var(--berry);color:var(--paper)}
+.no{background:transparent;border:2px solid var(--line);color:var(--ink)}
+@media(min-width:600px){.sheet{place-items:center}}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.taken-badge{margin:0;justify-self:start;padding:.4rem .85rem;border-radius:10px;background:var(--berry);color:var(--paper);font-weight:600}
+.taken h2{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--berry)}
+.taken .facts dd{color:var(--muted)}
+.everyone{margin:0;font-weight:600;color:var(--berry)}
+.status{margin:0;font-size:.95rem;font-weight:600;color:var(--berry)}
+.status:empty{display:none}
+.sheet-box p{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.buy{transition:none}}
+footer { color: var(--muted); font-size: 0.9rem; display: grid; gap: 0.35rem; }
+footer p { margin: 0; }
+
+@media (max-width: 420px) {
+  .tag { padding: 1.2rem 1.1rem 1.2rem 2.9rem; }
+  .tag::before { left: 0.85rem; }
+}
+</style>
+</head>
+<body data-list="marcos">
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Christmas 2026</div>
+    <h1>Marcos's Christmas List</h1>
+    <p class="lede">Gift ideas, if you were wondering what to get me. Each one links to the store that sells it.</p>
+    <p class="how"><b>Bought something from this list?</b> Tap <b>I bought this</b> on it, so nobody buys it twice. Everyone with this link sees it right away. No sign-in needed.</p>
+    <p class="everyone" id="everyone" role="status">Checking what has already been bought…</p>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </header>
+
+  <ul class="tags">
+    <li class="tag-shadow">
+      <article class="tag" data-id="gold-cuban-link-bracelet-10mm">
+        <div>
+          <div class="store">Jaxxon</div>
+          <h2>Gold Cuban Link Bracelet, 10mm</h2>
+        </div>
+        <p>Jaxxon's gold Cuban link bracelet in the wide 10mm size. Jaxxon describes it as real 14k gold bonded to steel, with a box clasp.</p>
+        <dl class="facts">
+          <div><dt>Price seen</dt><dd>$149 <span class="was">$179</span></dd></div>
+          <div><dt>Width</dt><dd>10mm</dd></div>
+          <div><dt>Length</dt><dd>Ask me before you buy</dd></div>
+        </dl>
+        <p class="note">The 10mm comes in 7.5", 8", 8.5" and 9" lengths.</p>
+        <div class="actions"><a class="shop" href="https://jaxxon.com/products/cuban-link-bracelet-10mm-gold" target="_blank" rel="noopener">See it on jaxxon.com ↗</a>
+          <button class="buy" type="button">I bought this</button></div>
+        <div class="taken-row"><p class="taken-badge" hidden>✓ Already bought. Pick something else.</p><button class="undo" type="button" hidden>Undo</button></div>
+      </article>
+    </li>
+
+    <li class="tag-shadow">
+      <article class="tag" data-id="hume-body-pod">
+        <div>
+          <div class="store">Hume Health</div>
+          <h2>Hume Body Pod</h2>
+        </div>
+        <p>A body scanner you stand on at home. It measures body fat, muscle mass, visceral fat and metabolic age, and shows the results in the Hume Health app. HSA/FSA eligible, with a 45-day trial.</p>
+        <dl class="facts">
+          <div><dt>Price seen</dt><dd>$183 <span class="was">$366</span></dd></div>
+          <div><dt>Promo code</dt><dd>VIP183</dd></div>
+        </dl>
+        <p class="note">Hume emailed me this $183 code. If it stops working, look for a sale under $200. Hume's own page showed $229 without a code.</p>
+        <div class="actions"><a class="shop" href="https://humehealth.com/pages/hume-body-pod-v2" target="_blank" rel="noopener">See it on humehealth.com ↗</a>
+          <button class="buy" type="button">I bought this</button></div>
+        <div class="taken-row"><p class="taken-badge" hidden>✓ Already bought. Pick something else.</p><button class="undo" type="button" hidden>Undo</button></div>
+      </article>
+    </li>
+
+    <li class="tag-shadow">
+      <article class="tag">
+        <div>
+          <div class="store">Kohl's</div>
+          <h2>Kohl's Gift Card</h2>
+        </div>
+        <p>Any amount works. You can buy a plastic card, or an eGift card that Kohl's sends by email. Kohl's says its eGift cards don't expire, and they work in stores and on kohls.com.</p>
+        <dl class="facts">
+          <div><dt>Price</dt><dd>You pick the amount</dd></div>
+          <div><dt>Also sold at</dt><dd>Kroger · Best Buy · Staples</dd></div>
+        </dl>
+        <a class="shop" href="https://www.kohls.com/sale-event/gift-cards.jsp" target="_blank" rel="noopener">See gift cards on kohls.com ↗</a>
+        <p class="note">More than one person can give a gift card, so there is no "I bought this" button here.</p>
+      </article>
+    </li>
+
+    <li class="tag-shadow">
+      <article class="tag" data-id="wahl-cordless-color-pro-clipper-kit">
+        <div>
+          <div class="store">Walmart</div>
+          <h2>Wahl Cordless Color Pro Clipper Kit</h2>
+        </div>
+        <p>A cordless haircutting kit that charges by USB. The guards are color-coded and snap on, so they're easy to match.</p>
+        <dl class="facts">
+          <div><dt>Price seen</dt><dd>$70.12</dd></div>
+          <div><dt>Model</dt><dd>Wahl 3025769</dd></div>
+        </dl>
+        <p class="note">Walmart's price for this kit has moved around, so check the price on the page.</p>
+        <div class="actions"><a class="shop" href="https://www.walmart.com/ip/Wahl-Cordless-Color-Pro-Clipper-USB-Rechargeable-Haircutting-Kit-Men-or-Women-3025769/5152138224" target="_blank" rel="noopener">See it on walmart.com ↗</a>
+          <button class="buy" type="button">I bought this</button></div>
+        <div class="taken-row"><p class="taken-badge" hidden>✓ Already bought. Pick something else.</p><button class="undo" type="button" hidden>Undo</button></div>
+      </article>
+    </li>
+
+    <li class="tag-shadow">
+      <article class="tag" data-id="beranmey-fuzzy-platform-slippers">
+        <div>
+          <div class="store">Walmart</div>
+          <h2>BERANMEY Fuzzy Platform Slippers</h2>
+        </div>
+        <p>Short ankle slippers with a thick platform sole, a warm furry lining and a non-slip bottom. Made to wear indoors or out.</p>
+        <dl class="facts">
+          <div><dt>Price seen</dt><dd>$15.99 <span class="was">$29.99</span></dd></div>
+          <div><dt>Size</dt><dd>Men's 9.5–10.5</dd></div>
+          <div><dt>Color</dt><dd>Black</dd></div>
+        </dl>
+        <p class="note">On Walmart my size shows as "11-12 Women / 9.5-10.5 Men." Sold and shipped by BERANMEY through Walmart.</p>
+        <div class="actions"><a class="shop" href="https://www.walmart.com/ip/BERANMEY-Cozy-Platform-Fuzzy-Slippers-Women-Men-Short-Ankle-Slippers-Anti-Slip-Sole-Lined-Warm-Furry-Perfect-Indoor-Outdoor-Use/20163713220" target="_blank" rel="noopener">See them on walmart.com ↗</a>
+          <button class="buy" type="button">I bought this</button></div>
+        <div class="taken-row"><p class="taken-badge" hidden>✓ Already bought. Pick something else.</p><button class="undo" type="button" hidden>Undo</button></div>
+      </article>
+    </li>
+
+    <li class="tag-shadow">
+      <article class="tag" data-id="oontz-angle-3-pro-bluetooth-speaker">
+        <div>
+          <div class="store">Amazon</div>
+          <h2>OontZ Angle 3 Pro Bluetooth Speaker</h2>
+        </div>
+        <p>A portable Bluetooth speaker with deep bass. It plays up to 15 hours on a charge and is waterproof (IPX7), so it can go outside or by the pool.</p>
+        <dl class="facts">
+          <div><dt>Price seen</dt><dd>$49.99 at checkout <span class="was">$99.99</span></dd></div>
+          <div><dt>Color</dt><dd>Black</dd></div>
+        </dl>
+        <p class="note">Amazon lists it at $79.99 with a $30 coupon. If the page shows a coupon box, tick it before you check out. The full name is OontZ Angle 3 Pro Gen 2.</p>
+        <div class="actions"><a class="shop" href="https://www.amazon.com/dp/B07NDPGH55?th=1" target="_blank" rel="noopener">See it on amazon.com ↗</a>
+          <button class="buy" type="button">I bought this</button></div>
+        <div class="taken-row"><p class="taken-badge" hidden>✓ Already bought. Pick something else.</p><button class="undo" type="button" hidden>Undo</button></div>
+      </article>
+    </li>
+  </ul>
+
+  <footer>
+    <p>Anyone with this link can mark or un-mark a gift. The marks are saved on one shared list.</p>
+    <p>Prices were last checked on December 6, 2026. They can change before Christmas.</p>
+    <p>More ideas may be added before Christmas.</p>
+  </footer>
+</div>
+<div class="sheet" id="confirm" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-text">
+  <div class="sheet-box">
+    <p id="confirm-text"></p>
+    <div class="sheet-btns"><button class="yes" id="confirm-yes" type="button">Yes, I bought it</button><button class="no" id="confirm-no" type="button">Cancel</button></div>
+  </div>
+</div>
+<script>
+{
+  const API='https://script.google.com/macros/s/AKfycbywlGHJhWvJQsZ0rfO9so0sMaodHGiyBlwIQ4VDe4tU8EoA8j4QP1UmzT6wA20joqKC/exec';
+  const LIST=document.body.dataset.list;
+  const tags=[...document.querySelectorAll('.tag[data-id]')];
+  const $=id=>document.getElementById(id);
+  const everyone=$('everyone'), status=$('status'), dlg=$('confirm'), dlgText=$('confirm-text'), yes=$('confirm-yes'), no=$('confirm-no');
+  let bought=new Set(), loaded=false, failed=false, busy=false, pending=null, opener=null;
+  const nameOf=t=>t.querySelector('h2').textContent;
+  const timed=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),ms))]);
+
+  const paint=()=>{
+    for(const t of tags){
+      const on=bought.has(t.dataset.id);
+      t.classList.toggle('taken',on);
+      t.querySelector('.taken-badge').hidden=!on;
+      const b=t.querySelector('.buy'); b.hidden=on; b.disabled=busy;
+      const u=t.querySelector('.undo'); u.hidden=!on; u.disabled=busy;
+    }
+    const k=tags.filter(t=>bought.has(t.dataset.id)).length;
+    everyone.textContent=!loaded?(failed?'':'Checking what has already been bought…')
+      :k?`✓ ${k} of ${tags.length} already bought. Those are crossed out below.`:'Nothing has been marked bought yet.';
+  };
+  const apply=d=>{
+    if(!d||d.ok!==true||!Array.isArray(d.bought)) return false;
+    bought=new Set(d.bought.filter(x=>typeof x==='string')); loaded=true; failed=false; return true;
+  };
+
+  async function load(){
+    if(busy) return;
+    try{
+      const r=await timed(fetch(API+'?list='+encodeURIComponent(LIST),{cache:'no-store'}),15000);
+      const d=await r.json();
+      if(!busy && apply(d) && status.dataset.kind==='load') { status.textContent=''; delete status.dataset.kind; }
+    }catch(e){
+      if(!loaded){ failed=true; status.textContent='Couldn’t check the list right now. Check your internet, then reload the page.'; status.dataset.kind='load'; }
+    }
+    paint();
+  }
+
+  async function send(id,val){
+    busy=true; paint(); status.textContent='Saving…'; delete status.dataset.kind;
+    try{
+      const r=await timed(fetch(API,{method:'POST',body:JSON.stringify({list:LIST,item:id,bought:val})}),25000);
+      const d=await r.json();
+      if(!apply(d)) throw new Error((d&&d.error)||'bad answer');
+      status.textContent=val?'Saved. Everyone with this link now sees it as bought.':'Saved. It’s back on the list for everyone.';
+    }catch(e){
+      status.textContent='That didn’t save. Check your internet and try again.';
+    }
+    busy=false; paint();
+  }
+
+  const ask=(t,val,btn)=>{
+    pending={id:t.dataset.id,val}; opener=btn;
+    dlgText.textContent=val?`Mark “${nameOf(t)}” as bought for everyone?`
+      :`Put “${nameOf(t)}” back on the list? Only do this if nobody bought it.`;
+    yes.textContent=val?'Yes, I bought it':'Yes, put it back';
+    dlg.hidden=false; yes.focus();
+  };
+  const close=()=>{ dlg.hidden=true; pending=null; if(opener&&!opener.hidden) opener.focus(); opener=null; };
+  yes.addEventListener('click',()=>{ const p=pending; close(); if(p) send(p.id,p.val); });
+  no.addEventListener('click',close);
+  dlg.addEventListener('click',e=>{ if(e.target===dlg) close(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!dlg.hidden) close(); });
+  for(const t of tags){
+    const b=t.querySelector('.buy'), u=t.querySelector('.undo');
+    b.addEventListener('click',()=>ask(t,true,b));
+    u.addEventListener('click',()=>ask(t,false,u));
+  }
+  paint(); load();
+  setInterval(()=>{ if(!document.hidden) load(); },60000);
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) load(); });
+}
+</script>
+</body>
+</html>
