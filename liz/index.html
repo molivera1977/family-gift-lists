@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Liz's Christmas List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE: warm and plain, a family gift list people shop from on their phones.
+   IDEA: a string of gift tags, the same tags as Marcos's own list, in Liz's colors.
+   PICTURE: the tags themselves, each with her size and color big enough to read in a store.
+   COLOUR and TYPE: blush ground, white tags, plum ink, berry accent, gold hole ring; Familjen Grotesk + Instrument Sans.
+   LAYOUT: header with a sizes-at-a-glance strip and a Hollister tip, then tags in one column (two above 760px). */
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#F6E9EC,#1E0F16);
+  --tag:light-dark(#FFFFFF,#2B1720);
+  --ink:light-dark(#3A1424,#F5E6EB);
+  --muted:light-dark(#76525F,#C7A9B3);
+  --berry:light-dark(#A61E4D,#F08AAE);
+  --gold:light-dark(#8C6A14,#E0BE68);
+  --ring:light-dark(#C9A548,#B8943C);
+  --line:light-dark(#EAD5DB,#43293A);
+  --shadow:light-dark(rgba(58,20,36,.13),rgba(0,0,0,.5));
+  --display:"Familjen Grotesk","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --body:"Instrument Sans","Helvetica Neue","Segoe UI",system-ui,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+.wrap{max-width:62rem;margin:0 auto;padding:clamp(28px,5vw,56px) max(16px,4vw) 64px;display:grid;gap:2.25rem}
+
+header{display:grid;gap:.6rem;max-width:40rem}
+.kicker{font-weight:600;color:var(--berry);margin:0}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,7vw,3.2rem);line-height:1.05;margin:0;text-wrap:balance}
+.lede{margin:0;color:var(--muted)}
+
+.glance{display:flex;flex-wrap:wrap;gap:.6rem;margin:.4rem 0 0;padding:0;list-style:none}
+.glance li{background:var(--tag);border:1px solid var(--line);border-radius:999px;padding:.4rem .9rem;font-size:.95rem}
+.glance b{font-weight:600;color:var(--berry)}
+.tip{margin:.2rem 0 0;padding:.75rem 1rem;border-left:3px solid var(--gold);background:var(--tag);border-radius:0 10px 10px 0;font-size:.95rem}
+.tip b{font-weight:600}
+
+.tags{list-style:none;margin:0;padding:0;display:grid;gap:1.4rem}
+@media(min-width:760px){.tags{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tags>li{filter:drop-shadow(0 1px 1px var(--shadow)) drop-shadow(0 6px 14px var(--shadow))}
+.tag{
+  position:relative;height:100%;background:var(--tag);
+  clip-path:polygon(26px 0,100% 0,100% 100%,26px 100%,0 calc(100% - 26px),0 26px);
+  padding:1.35rem 1.35rem 1.35rem 3.3rem;display:grid;gap:.8rem;align-content:start
+}
+.tag::before{
+  content:"";position:absolute;left:1.05rem;top:50%;width:.8rem;height:.8rem;margin-top:-.4rem;
+  border-radius:50%;background:var(--paper);box-shadow:0 0 0 2px var(--ring)
+}
+.store{font-size:.9rem;font-weight:600;color:var(--gold)}
+.tag h2{font-family:var(--display);font-weight:700;font-size:1.4rem;line-height:1.15;margin:.1rem 0 0;text-wrap:balance}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin:0;padding-top:.8rem;border-top:1px dashed var(--line)}
+.facts div{display:grid;gap:.05rem}
+.facts dt{font-size:.8rem;font-weight:600;color:var(--muted)}
+.facts dd{margin:0;font-weight:600;font-size:1.05rem}
+.price dd{font-weight:500;font-size:1rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.was{color:var(--muted);font-weight:400;text-decoration:line-through;margin-left:.35rem}
+.note{margin:0;font-size:.9rem;color:var(--muted)}
+.btn{
+  justify-self:start;display:inline-flex;align-items:center;gap:.4rem;min-height:44px;
+  padding:.55rem 1.05rem;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;
+  background:var(--ink);color:var(--paper);transition:background-color .15s ease
+}
+.btn:hover{background:var(--berry)}
+.btn:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.sold{justify-self:start;padding:.3rem .75rem;border-radius:999px;border:2px solid var(--berry);color:var(--berry);font-weight:600;font-size:.9rem}
+.gone h2,.gone .facts dd{color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.check{
+  min-height:44px;padding:.5rem 1rem;border-radius:999px;border:2px solid var(--ink);background:transparent;
+  color:var(--ink);font:600 .95rem/1 var(--body);cursor:pointer;transition:background-color .15s ease,color .15s ease
+}
+.check:hover{border-color:var(--berry);color:var(--berry)}
+.check:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.got .check{background:var(--berry);border-color:var(--berry);color:#fff}
+.got h2{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--berry)}
+.mine{margin:0;font-size:.95rem}
+.mine b{font-weight:600;color:var(--berry)}
+.share{min-height:44px;padding:.5rem 1rem;border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--ink);font:600 .95rem/1 var(--body);cursor:pointer}
+.share:hover{background:var(--gold);color:var(--paper)}
+.share:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.share[disabled]{opacity:.6;cursor:progress}
+.taken-badge{margin:0;justify-self:start;padding:.4rem .85rem;border-radius:10px;background:var(--berry);color:#fff;font-weight:600}
+.taken h2{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--berry)}
+.taken .facts dd{color:var(--muted)}
+.everyone{margin:0;font-weight:600;color:var(--berry)}
+.ownerline{margin:0;padding:.75rem 1rem;border-left:3px solid var(--berry);background:var(--tag);border-radius:0 10px 10px 0;font-size:.95rem}
+.ownerline b{font-weight:600}
+.status{margin:0;font-size:.95rem;font-weight:600;color:var(--berry)}
+.status:empty{display:none}
+
+.how{margin:0;padding:.8rem 1rem;border-left:3px solid var(--berry);background:var(--tag);border-radius:0 10px 10px 0;font-size:.98rem}
+.how b{font-weight:600}
+.buy{min-height:44px;padding:.5rem 1.1rem;border-radius:999px;border:2px solid var(--berry);background:transparent;color:var(--berry);font:600 .95rem/1 var(--body);cursor:pointer;transition:background-color .15s ease,color .15s ease}
+.buy:hover{background:var(--berry);color:#fff}
+.buy:focus-visible,.undo:focus-visible,.sheet button:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.buy[disabled],.undo[disabled]{opacity:.55;cursor:progress}
+.taken-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.taken-row:has(> [hidden]:first-child):has(> [hidden]:last-child){display:none}
+.undo{min-height:44px;padding:.45rem .95rem;border-radius:999px;border:1px solid var(--line);background:var(--tag);color:var(--muted);font:600 .9rem/1 var(--body);cursor:pointer}
+.undo:hover{color:var(--ink);border-color:var(--muted)}
+.sheet{position:fixed;inset:0;z-index:20;display:grid;place-items:end center;padding:16px;background:rgba(20,10,14,.5)}
+.sheet[hidden]{display:none}
+.sheet-box{width:100%;max-width:30rem;background:var(--tag);color:var(--ink);border-radius:18px;padding:1.3rem;display:grid;gap:1rem;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.sheet-box p{margin:0;font-family:var(--display);font-weight:700;font-size:1.25rem;line-height:1.25;text-wrap:balance}
+.sheet-btns{display:flex;flex-wrap:wrap;gap:.6rem}
+.sheet-btns button{min-height:48px;padding:.6rem 1.2rem;border-radius:999px;font:600 1rem/1 var(--body);cursor:pointer}
+.yes{background:var(--berry);border:2px solid var(--berry);color:#fff}
+.no{background:transparent;border:2px solid var(--line);color:var(--ink)}
+@media(min-width:600px){.sheet{place-items:center}}
+footer{color:var(--muted);font-size:.9rem;display:grid;gap:.35rem}
+footer p{margin:0}
+@media(max-width:420px){.tag{padding:1.15rem 1.05rem 1.15rem 2.9rem}.tag::before{left:.85rem}}
+@media(prefers-reduced-motion:reduce){.btn,.buy{transition:none}}
+</style>
+</head>
+<body data-list="liz">
+<div class="wrap">
+  <header>
+    <p class="kicker">Christmas 2026 · for Dad's side of the family</p>
+    <h1>Liz's Christmas List</h1>
+    <p class="lede">Gift ideas from Liz, with her size and color on every tag. Each button opens the exact item she picked. Two of her Hollister tops are sold out, and their tags say so.</p>
+    <ul class="glance" aria-label="Liz's sizes at a glance">
+      <li>Tops and hoodies <b>Large</b></li>
+      <li>Sweatpants <b>Large, Long</b></li>
+      <li>Slippers <b>Women's 10</b></li>
+    </ul>
+    <p class="tip"><b>Hollister tip:</b> on December 6, Hollister.com took 15% off 2 or 3 items and 30% off 4 or more. It also said standard shipping would arrive by December 24.</p>
+    <p class="how"><b>Bought something from this list?</b> Tap <b>I bought this</b> on it, so nobody buys it twice. Everyone with this link sees it right away. No sign-in needed.</p>
+    <p class="everyone" id="everyone" role="status">Checking what has already been bought…</p>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </header>
+
+  <ul class="tags">
+    <li><article class="tag" data-id="scuffette-ii-slippers">
+      <div><div class="store">UGG</div><h2>Scuffette II Slippers</h2></div>
+      <dl class="facts">
+        <div><dt>Color</dt><dd>Chestnut</dd></div>
+        <div><dt>Size</dt><dd>Women's 10</dd></div>
+        <div class="price"><dt>Price seen</dt><dd>$69.99 <span class="was">$100</span></dd></div>
+      </dl>
+      <p class="note">UGG showed Chestnut in size 10 in stock on December 6.</p>
+      <div class="actions"><a class="btn" href="https://www.ugg.com/women-slippers/scuffette-ii/1106872.html" target="_blank" rel="noopener">See them on ugg.com ↗</a>
+        <button class="buy" type="button">I bought this</button></div>
+      <div class="taken-row"><p class="taken-badge" hidden>✓ Already bought. Pick something else.</p><button class="undo" type="button" hidden>Undo</button></div>
+    </article></li>
+
+    <li><article class="tag" data-id="feel-good-oversized-leopard-hoodie">
+      <div><div class="store">Hollister</div><h2>Feel Good Oversized Leopard Hoodie</h2></div>
+      <dl class="facts">
+        <div><dt>Color</dt><dd>Black leopard print</dd></div>
+        <div><dt>Size</dt><dd>Large</dd></div>
+        <div class="price"><dt>Price</dt><dd>$49.95</dd></div>
+      </dl>
+      <div class="actions"><a class="btn" href="https://www.hollisterco.com/shop/us/p/oversized-butterfly-graphic-hoodie-61735320?faceout=life&amp;seq=06" target="_blank" rel="noopener">See it on hollisterco.com ↗</a>
+        <button class="buy" type="button">I bought this</button></div>
+      <div class="taken-row"><p class="taken-badge" hidden>✓ Already bought. Pick something else.</p><button class="undo" type="button" hidden>Undo</button></div>
+    </article></li>
+
+    <li><article class="tag" data-id="feel-good-oversized-hoodie">
+      <div><div class="store">Hollister</div><h2>Feel Good Oversized Hoodie</h2></div>
+      <dl class="facts">
+        <div><dt>Color</dt><dd>Light blue</dd></div>
+        <div><dt>Size</dt><dd>Large</dd></div>
+        <div class="price"><dt>Price</dt><dd>$49.95</dd></div>
+      </dl>
+      <p class="note">On December 6, Hollister's page no longer had her light blue color. If you can't pick it, ask Liz whether another color is OK.</p>
+      <div class="actions"><a class="btn" href="https://www.hollisterco.com/shop/us/p/oversized-butterfly-graphic-hoodie-61735320" target="_blank" rel="noopener">See it on hollisterco.com ↗</a>
+        <button class="buy" type="button">I bought this</button></div>
+      <div class="taken-row"><p class="taken-badge" hidden>✓ Already bought. Pick something else.</p><button class="undo" type="button" hidden>Undo</button></div>
+    </article></li>
+
+    <li><article class="tag" data-id="feel-good-low-rise-baggy-sweatpants">
+      <div><div class="store">Hollister</div><h2>Feel Good Low-Rise Baggy Sweatpants</h2></div>
+      <dl class="facts">
+        <div><dt>Color</dt><dd>Black</dd></div>
+        <div><dt>Size</dt><dd>Large, Long length</dd></div>
+        <div class="price"><dt>Price</dt><dd>$44.95</dd></div>
+      </dl>
+      <p class="note">They come in Short, Regular and Long, so pick Long. When Liz saved them, Hollister showed "Get Notified," which means her size may have been sold out. Check that L in Long is in stock.</p>
+      <div class="actions"><a class="btn" href="https://www.hollisterco.com/shop/us/p/hollister-feel-good-low-rise-baggy-sweatpants-63157828?faceout=model&amp;seq=01" target="_blank" rel="noopener">See them on hollisterco.com ↗</a>
+        <button class="buy" type="button">I bought this</button></div>
+      <div class="taken-row"><p class="taken-badge" hidden>✓ Already bought. Pick something else.</p><button class="undo" type="button" hidden>Undo</button></div>
+    </article></li>
+
+    <li><article class="tag" data-id="campus-fleece-oversized-mock-neck-sweatshirt">
+      <div><div class="store">Victoria's Secret PINK</div><h2>Campus Fleece Oversized Mock-Neck Sweatshirt</h2></div>
+      <dl class="facts">
+        <div><dt>Color</dt><dd>Coconut Pink</dd></div>
+        <div><dt>Size</dt><dd>Large</dd></div>
+        <div class="price"><dt>Price</dt><dd>$59.95</dd></div>
+      </dl>
+      <p class="note">The pink one with "PINK" across the front. The button opens it in Coconut Pink.</p>
+      <div class="actions"><a class="btn" href="https://www.victoriassecret.com/us/pink/apparel-catalog/5000011700/-/a/generic-11293127-choice-7LUC/campus-fleece-oversized-mock-neck-sweatshirt-pink" target="_blank" rel="noopener">See it on victoriassecret.com ↗</a>
+        <button class="buy" type="button">I bought this</button></div>
+      <div class="taken-row"><p class="taken-badge" hidden>✓ Already bought. Pick something else.</p><button class="undo" type="button" hidden>Undo</button></div>
+    </article></li>
+
+    <li><article class="tag" data-id="tall-funnel-neck-zip-sweatshirt">
+      <div><div class="store">PrettyLittleThing</div><h2>Tall Funnel Neck Zip Sweatshirt</h2></div>
+      <dl class="facts">
+        <div><dt>Color</dt><dd>Ash grey</dd></div>
+        <div><dt>Size</dt><dd>Large, Tall</dd></div>
+        <div class="price"><dt>Price seen</dt><dd>$21.90 <span class="was">$73</span></dd></div>
+      </dl>
+      <p class="note">A quarter-zip. On December 6 the code BONUS20 took it to $17.52.</p>
+      <div class="actions"><a class="btn" href="https://www.prettylittlething.us/product/tall-funnel-neck-zip-sweatshirt_plt06183?colour=ash+grey" target="_blank" rel="noopener">See it on prettylittlething.us ↗</a>
+        <button class="buy" type="button">I bought this</button></div>
+      <div class="taken-row"><p class="taken-badge" hidden>✓ Already bought. Pick something else.</p><button class="undo" type="button" hidden>Undo</button></div>
+    </article></li>
+
+    <li><article class="tag" data-id="saie-glossybounce-lip-oil">
+      <div><div class="store">Sephora</div><h2>Saie Glossybounce Lip Oil</h2></div>
+      <dl class="facts">
+        <div><dt>Shade</dt><dd>Burst (watermelon)</dd></div>
+        <div><dt>Size</dt><dd>0.17 oz</dd></div>
+      </dl>
+      <p class="note">Sephora had the Burst shade on sale on December 6. Pick "Burst - watermelon" on the page.</p>
+      <div class="actions"><a class="btn" href="https://www.sephora.com/product/glossybounce-high-shine-hydrating-lip-gloss-oil-P507492" target="_blank" rel="noopener">See it on sephora.com ↗</a>
+        <button class="buy" type="button">I bought this</button></div>
+      <div class="taken-row"><p class="taken-badge" hidden>✓ Already bought. Pick something else.</p><button class="undo" type="button" hidden>Undo</button></div>
+    </article></li>
+
+    <li><article class="tag gone">
+      <div><div class="store">Hollister</div><h2>Tiered Twist-Front Babydoll Top</h2></div>
+      <dl class="facts">
+        <div><dt>Color</dt><dd>Navy with polka dots</dd></div>
+        <div><dt>Size</dt><dd>XL</dd></div>
+      </dl>
+      <span class="sold">Sold out</span>
+      <p class="note">On December 6, Hollister's page said "Sold Out! This item is no longer available." Ask Liz if she'd like something else.</p>
+    </article></li>
+
+    <li><article class="tag gone">
+      <div><div class="store">Hollister</div><h2>Long-Sleeve Henley Babydoll Top</h2></div>
+      <dl class="facts">
+        <div><dt>Color</dt><dd>Burgundy</dd></div>
+        <div><dt>Size</dt><dd>Large</dd></div>
+      </dl>
+      <span class="sold">Sold out</span>
+      <p class="note">On December 6, Hollister's page said "Sold Out! This item is no longer available." Ask Liz if she'd like something else.</p>
+    </article></li>
+  </ul>
+
+  <footer>
+    <p>Anyone with this link can mark or un-mark a gift. The marks are saved on one shared list.</p>
+    <p>Prices and stock were checked on December 6, 2026, during holiday sales. They may change.</p>
+    <p>More ideas may be added before Christmas.</p>
+  </footer>
+</div>
+<div class="sheet" id="confirm" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-text">
+  <div class="sheet-box">
+    <p id="confirm-text"></p>
+    <div class="sheet-btns"><button class="yes" id="confirm-yes" type="button">Yes, I bought it</button><button class="no" id="confirm-no" type="button">Cancel</button></div>
+  </div>
+</div>
+<script>
+{
+  const API='https://script.google.com/macros/s/AKfycbywlGHJhWvJQsZ0rfO9so0sMaodHGiyBlwIQ4VDe4tU8EoA8j4QP1UmzT6wA20joqKC/exec';
+  const LIST=document.body.dataset.list;
+  const tags=[...document.querySelectorAll('.tag[data-id]')];
+  const $=id=>document.getElementById(id);
+  const everyone=$('everyone'), status=$('status'), dlg=$('confirm'), dlgText=$('confirm-text'), yes=$('confirm-yes'), no=$('confirm-no');
+  let bought=new Set(), loaded=false, failed=false, busy=false, pending=null, opener=null;
+  const nameOf=t=>t.querySelector('h2').textContent;
+  const timed=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),ms))]);
+
+  const paint=()=>{
+    for(const t of tags){
+      const on=bought.has(t.dataset.id);
+      t.classList.toggle('taken',on);
+      t.querySelector('.taken-badge').hidden=!on;
+      const b=t.querySelector('.buy'); b.hidden=on; b.disabled=busy;
+      const u=t.querySelector('.undo'); u.hidden=!on; u.disabled=busy;
+    }
+    const k=tags.filter(t=>bought.has(t.dataset.id)).length;
+    everyone.textContent=!loaded?(failed?'':'Checking what has already been bought…')
+      :k?`✓ ${k} of ${tags.length} already bought. Those are crossed out below.`:'Nothing has been marked bought yet.';
+  };
+  const apply=d=>{
+    if(!d||d.ok!==true||!Array.isArray(d.bought)) return false;
+    bought=new Set(d.bought.filter(x=>typeof x==='string')); loaded=true; failed=false; return true;
+  };
+
+  async function load(){
+    if(busy) return;
+    try{
+      const r=await timed(fetch(API+'?list='+encodeURIComponent(LIST),{cache:'no-store'}),15000);
+      const d=await r.json();
+      if(!busy && apply(d) && status.dataset.kind==='load') { status.textContent=''; delete status.dataset.kind; }
+    }catch(e){
+      if(!loaded){ failed=true; status.textContent='Couldn’t check the list right now. Check your internet, then reload the page.'; status.dataset.kind='load'; }
+    }
+    paint();
+  }
+
+  async function send(id,val){
+    busy=true; paint(); status.textContent='Saving…'; delete status.dataset.kind;
+    try{
+      const r=await timed(fetch(API,{method:'POST',body:JSON.stringify({list:LIST,item:id,bought:val})}),25000);
+      const d=await r.json();
+      if(!apply(d)) throw new Error((d&&d.error)||'bad answer');
+      status.textContent=val?'Saved. Everyone with this link now sees it as bought.':'Saved. It’s back on the list for everyone.';
+    }catch(e){
+      status.textContent='That didn’t save. Check your internet and try again.';
+    }
+    busy=false; paint();
+  }
+
+  const ask=(t,val,btn)=>{
+    pending={id:t.dataset.id,val}; opener=btn;
+    dlgText.textContent=val?`Mark “${nameOf(t)}” as bought for everyone?`
+      :`Put “${nameOf(t)}” back on the list? Only do this if nobody bought it.`;
+    yes.textContent=val?'Yes, I bought it':'Yes, put it back';
+    dlg.hidden=false; yes.focus();
+  };
+  const close=()=>{ dlg.hidden=true; pending=null; if(opener&&!opener.hidden) opener.focus(); opener=null; };
+  yes.addEventListener('click',()=>{ const p=pending; close(); if(p) send(p.id,p.val); });
+  no.addEventListener('click',close);
+  dlg.addEventListener('click',e=>{ if(e.target===dlg) close(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!dlg.hidden) close(); });
+  for(const t of tags){
+    const b=t.querySelector('.buy'), u=t.querySelector('.undo');
+    b.addEventListener('click',()=>ask(t,true,b));
+    u.addEventListener('click',()=>ask(t,false,u));
+  }
+  paint(); load();
+  setInterval(()=>{ if(!document.hidden) load(); },60000);
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) load(); });
+}
+</script>
+</body>
+</html>
